@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Color Illusion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* A subtle pattern for the background to give it some texture */
+        .pattern-bg {
+            background-color: #f0f2f5;
+            background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+    </style>
+</head>
+<body class="pattern-bg flex items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8">
+    <div class="w-full max-w-4xl bg-white rounded-2xl shadow-2xl p-6 sm:p-8 lg:p-10 text-center flex flex-col items-center">
+        <!-- Header Section -->
+        <h1 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-2">The Same Shade Illusion</h1>
+        <p class="text-base sm:text-lg text-gray-600 mb-6 sm:mb-8 max-w-2xl">A classic demonstration of simultaneous contrast. Our perception of color is influenced by its surroundings.</p>
+
+        <!-- Illusion Container -->
+        <div class="relative w-full aspect-[2/1] max-w-3xl rounded-lg overflow-hidden shadow-lg mb-6 sm:mb-8" id="illusion-box">
+            <!-- Outer Gradient Background -->
+            <div class="absolute inset-0 bg-gradient-to-r from-black via-gray-500 to-white"></div>
+
+            <!-- Inner "Window" -->
+            <div class="absolute inset-x-0 top-1/4 h-1/2 bg-gradient-to-r from-white via-gray-500 to-black">
+                <!-- Square A -->
+                <div class="absolute left-0 top-0 h-full aspect-square bg-[#7f7f7f] flex items-center justify-center">
+                    <span class="text-white text-4xl font-bold opacity-75">A</span>
+                </div>
+                <!-- Square B -->
+                <div class="absolute right-0 top-0 h-full aspect-square bg-[#7f7f7f] flex items-center justify-center">
+                    <span class="text-black text-4xl font-bold opacity-75">B</span>
+                </div>
+
+                <!-- Proof Bar (Initially Hidden) -->
+                <div id="proof-bar" class="hidden absolute left-0 top-0 w-full h-full bg-[#7f7f7f] z-10"></div>
+            </div>
+        </div>
+
+        <!-- Controls and Explanation -->
+        <div class="max-w-2xl">
+            <p class="text-gray-700 mb-6 text-base sm:text-lg">Squares <strong>A</strong> and <strong>B</strong> appear to be different shades, but they are physically identical. The gradient background tricks our eyes. Click the button below to prove it.</p>
+            <button id="reveal-button" class="bg-indigo-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-indigo-700 active:scale-95 transition-transform duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                Reveal the Truth
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript to toggle the proof bar
+        const revealButton = document.getElementById('reveal-button');
+        const proofBar = document.getElementById('proof-bar');
+        
+        let isRevealed = false;
+
+        revealButton.addEventListener('click', () => {
+            isRevealed = !isRevealed;
+            if (isRevealed) {
+                // Show the proof bar
+                proofBar.classList.remove('hidden');
+                revealButton.textContent = 'Hide the Proof';
+                revealButton.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+                revealButton.classList.add('bg-pink-600', 'hover:bg-pink-700');
+            } else {
+                // Hide the proof bar
+                proofBar.classList.add('hidden');
+                revealButton.textContent = 'Reveal the Truth';
+                revealButton.classList.remove('bg-pink-600', 'hover:bg-pink-700');
+                revealButton.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+            }
+        });
+    </script>
+</body>
+</html>
